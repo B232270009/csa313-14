@@ -1,0 +1,11 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /home/guestono/Documents/University/csa313/lab14/lab14-ai-qa/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/guestono/Documents/University/csa313/lab14/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 2 items
+
+test_check_staff.py::test_u1_exact_duplicate_is_found PASSED             [ 50%]
+test_check_staff.py::test_u1_clean_rows_have_no_duplicates PASSED        [100%]
+
+============================== 2 passed in 0.04s ===============================
