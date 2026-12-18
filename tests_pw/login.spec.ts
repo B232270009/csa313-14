@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Locator } from '@playwright/test';
 import { pathToFileURL } from 'url';
 import path from 'path';
 
@@ -14,5 +14,28 @@ test(`id локатор — ${DEMO}`, async ({ page }) => {
   await page.locator('#loginBtn').click();
 });
 
-// TODO Ажил 3: AI-ийн санал болгосон (self-healing) локатортой тест
-// TODO Ажил 3: getByRole('button', { name: 'Нэвтрэх' }) семантик локатортой тест
+// Демо хуудсанд сервер байхгүй тул илгээлтийг ажиглаад навигацыг зогсооно.
+async function expectLoginSubmit(button: Locator) {
+  const form = button.page().locator('form');
+  await expect(form).toHaveCount(1);
+  await form.evaluate(element => {
+    element.addEventListener('submit', event => {
+      event.preventDefault();
+      element.setAttribute('data-submitted', 'true');
+    }, { once: true });
+  });
+  await button.click();
+  await expect(form).toHaveAttribute('data-submitted', 'true');
+}
+
+test('healed — demo-v2.html', async ({ page }) => {
+  await page.goto(pageUrl('demo-v2.html'));
+  const button = page.locator('form.auth-form button[type="submit"]');
+  await expect(button).toHaveText('Нэвтрэх');
+  await expectLoginSubmit(button);
+});
+
+test(`семантик локатор — ${DEMO}`, async ({ page }) => {
+  await page.goto(pageUrl(DEMO));
+  await expectLoginSubmit(page.getByRole('button', { name: 'Нэвтрэх' }));
+});
