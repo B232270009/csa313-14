@@ -1,0 +1,31 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /home/guestono/Documents/University/csa313/lab14/lab14-ai-qa/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/guestono/Documents/University/csa313/lab14/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 22 items
+
+tests_ai/test_validators.py::test_email[short-valid] PASSED              [  4%]
+tests_ai/test_validators.py::test_email[multiple-dots] PASSED            [  9%]
+tests_ai/test_validators.py::test_email[no-at] PASSED                    [ 13%]
+tests_ai/test_validators.py::test_email[multiple-at] PASSED              [ 18%]
+tests_ai/test_validators.py::test_email[no-domain-dot] PASSED            [ 22%]
+tests_ai/test_validators.py::test_email[dot-only-in-local] PASSED        [ 27%]
+tests_ai/test_validators.py::test_email[empty-domain] PASSED             [ 31%]
+tests_ai/test_validators.py::test_email[empty-local] PASSED              [ 36%]
+tests_ai/test_validators.py::test_email[blocked-domain] PASSED           [ 40%]
+tests_ai/test_validators.py::test_email[subdomain] PASSED                [ 45%]
+tests_ai/test_validators.py::test_email[similar-domain] PASSED           [ 50%]
+tests_ai/test_validators.py::test_email[leading-domain-dot] PASSED       [ 54%]
+tests_ai/test_validators.py::test_email[uppercase-domain] PASSED         [ 59%]
+tests_ai/test_validators.py::test_password_strength[-weak] PASSED        [ 63%]
+tests_ai/test_validators.py::test_password_strength[abcdef1-weak] PASSED [ 68%]
+tests_ai/test_validators.py::test_password_strength[12345678-medium] PASSED [ 72%]
+tests_ai/test_validators.py::test_password_strength[abcdefgh-medium] PASSED [ 77%]
+tests_ai/test_validators.py::test_password_strength[!@#$%^&*-medium] PASSED [ 81%]
+tests_ai/test_validators.py::test_password_strength[abcde!12-strong] PASSED [ 86%]
+tests_ai/test_validators.py::test_password_strength[1abcdefg-strong] PASSED [ 90%]
+tests_ai/test_validators.py::test_password_strength[abcdefgh1-strong] PASSED [ 95%]
+tests_ai/test_validators.py::test_password_strength[abcdefghi!-medium] PASSED [100%]
+
+============================== 22 passed in 0.04s ==============================

@@ -1,0 +1,34 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /home/guestono/Documents/University/csa313/lab14/lab14-ai-qa/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/guestono/Documents/University/csa313/lab14/lab14-ai-qa
+configfile: pyproject.toml
+testpaths: tests_ai, test_check_staff.py
+collecting ... collected 24 items
+
+tests_ai/test_validators.py::test_email[short-valid] PASSED              [  4%]
+tests_ai/test_validators.py::test_email[multiple-dots] PASSED            [  8%]
+tests_ai/test_validators.py::test_email[no-at] PASSED                    [ 12%]
+tests_ai/test_validators.py::test_email[multiple-at] PASSED              [ 16%]
+tests_ai/test_validators.py::test_email[no-domain-dot] PASSED            [ 20%]
+tests_ai/test_validators.py::test_email[dot-only-in-local] PASSED        [ 25%]
+tests_ai/test_validators.py::test_email[empty-domain] PASSED             [ 29%]
+tests_ai/test_validators.py::test_email[empty-local] PASSED              [ 33%]
+tests_ai/test_validators.py::test_email[blocked-domain] PASSED           [ 37%]
+tests_ai/test_validators.py::test_email[subdomain] PASSED                [ 41%]
+tests_ai/test_validators.py::test_email[similar-domain] PASSED           [ 45%]
+tests_ai/test_validators.py::test_email[leading-domain-dot] PASSED       [ 50%]
+tests_ai/test_validators.py::test_email[uppercase-domain] PASSED         [ 54%]
+tests_ai/test_validators.py::test_password_strength[-weak] PASSED        [ 58%]
+tests_ai/test_validators.py::test_password_strength[abcdef1-weak] PASSED [ 62%]
+tests_ai/test_validators.py::test_password_strength[12345678-medium] PASSED [ 66%]
+tests_ai/test_validators.py::test_password_strength[abcdefgh-medium] PASSED [ 70%]
+tests_ai/test_validators.py::test_password_strength[!@#$%^&*-medium] PASSED [ 75%]
+tests_ai/test_validators.py::test_password_strength[abcde!12-strong] PASSED [ 79%]
+tests_ai/test_validators.py::test_password_strength[1abcdefg-strong] PASSED [ 83%]
+tests_ai/test_validators.py::test_password_strength[abcdefgh1-strong] PASSED [ 87%]
+tests_ai/test_validators.py::test_password_strength[abcdefghi!-medium] PASSED [ 91%]
+test_check_staff.py::test_u1_exact_duplicate_is_found PASSED             [ 95%]
+test_check_staff.py::test_u1_clean_rows_have_no_duplicates PASSED        [100%]
+
+============================== 24 passed in 0.10s ==============================
