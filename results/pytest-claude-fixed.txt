@@ -1,0 +1,209 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /home/guestono/Documents/University/csa313/lab14/lab14-ai-qa/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/guestono/Documents/University/csa313/lab14/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 91 items
+
+tests_ai_code_only/claude_cases.py::TestIsValidEmailOrdinary::test_valid_emails[user@example.com] PASSED [  1%]
+tests_ai_code_only/claude_cases.py::TestIsValidEmailOrdinary::test_valid_emails[first.last@example.org] PASSED [  2%]
+tests_ai_code_only/claude_cases.py::TestIsValidEmailOrdinary::test_valid_emails[user+tag@example.co.uk] PASSED [  3%]
+tests_ai_code_only/claude_cases.py::TestIsValidEmailOrdinary::test_valid_emails[a@b] FAILED [  4%]
+tests_ai_code_only/claude_cases.py::TestIsValidEmailOrdinary::test_valid_emails[USER@EXAMPLE.COM] PASSED [  5%]
+tests_ai_code_only/claude_cases.py::TestIsValidEmailOrdinary::test_missing_at_sign_is_invalid[userexample.com] PASSED [  6%]
+tests_ai_code_only/claude_cases.py::TestIsValidEmailOrdinary::test_missing_at_sign_is_invalid[plainstring] PASSED [  7%]
+tests_ai_code_only/claude_cases.py::TestIsValidEmailOrdinary::test_missing_at_sign_is_invalid[no-at-sign.org] PASSED [  8%]
+tests_ai_code_only/claude_cases.py::TestIsValidEmailOrdinary::test_test_com_domain_is_invalid[user@test.com] PASSED [  9%]
+tests_ai_code_only/claude_cases.py::TestIsValidEmailOrdinary::test_test_com_domain_is_invalid[someone@test.com] PASSED [ 10%]
+tests_ai_code_only/claude_cases.py::TestIsValidEmailOrdinary::test_test_com_domain_is_invalid[a@test.com] PASSED [ 12%]
+tests_ai_code_only/claude_cases.py::TestIsValidEmailEdgeCases::test_empty_string_is_invalid PASSED [ 13%]
+tests_ai_code_only/claude_cases.py::TestIsValidEmailEdgeCases::test_only_at_sign_is_valid FAILED [ 14%]
+tests_ai_code_only/claude_cases.py::TestIsValidEmailEdgeCases::test_at_sign_with_no_local_part_is_valid FAILED [ 15%]
+tests_ai_code_only/claude_cases.py::TestIsValidEmailEdgeCases::test_at_sign_with_no_domain_is_valid FAILED [ 16%]
+tests_ai_code_only/claude_cases.py::TestIsValidEmailEdgeCases::test_multiple_at_signs_are_valid FAILED [ 17%]
+tests_ai_code_only/claude_cases.py::TestIsValidEmailEdgeCases::test_whitespace_with_at_sign_is_valid PASSED [ 18%]
+tests_ai_code_only/claude_cases.py::TestIsValidEmailEdgeCases::test_whitespace_only_is_invalid PASSED [ 19%]
+tests_ai_code_only/claude_cases.py::TestIsValidEmailEdgeCases::test_bare_test_com_suffix_without_local_part_is_invalid PASSED [ 20%]
+tests_ai_code_only/claude_cases.py::TestIsValidEmailEdgeCases::test_multiple_at_signs_ending_in_test_com_is_invalid PASSED [ 21%]
+tests_ai_code_only/claude_cases.py::TestIsValidEmailEdgeCases::test_test_com_check_is_case_sensitive PASSED [ 23%]
+tests_ai_code_only/claude_cases.py::TestIsValidEmailEdgeCases::test_subdomain_of_test_com_is_valid PASSED [ 24%]
+tests_ai_code_only/claude_cases.py::TestIsValidEmailEdgeCases::test_domain_merely_containing_test_com_is_valid PASSED [ 25%]
+tests_ai_code_only/claude_cases.py::TestIsValidEmailEdgeCases::test_test_com_in_local_part_is_valid PASSED [ 26%]
+tests_ai_code_only/claude_cases.py::TestIsValidEmailEdgeCases::test_trailing_whitespace_after_test_com_bypasses_suffix_rule PASSED [ 27%]
+tests_ai_code_only/claude_cases.py::TestIsValidEmailEdgeCases::test_trailing_newline_after_test_com_bypasses_suffix_rule PASSED [ 28%]
+tests_ai_code_only/claude_cases.py::TestIsValidEmailEdgeCases::test_unicode_email_is_valid PASSED [ 29%]
+tests_ai_code_only/claude_cases.py::TestIsValidEmailTypes::test_returns_bool_true PASSED [ 30%]
+tests_ai_code_only/claude_cases.py::TestIsValidEmailTypes::test_returns_bool_false PASSED [ 31%]
+tests_ai_code_only/claude_cases.py::TestIsValidEmailTypes::test_none_raises_type_error FAILED [ 32%]
+tests_ai_code_only/claude_cases.py::TestIsValidEmailTypes::test_integer_raises_type_error FAILED [ 34%]
+tests_ai_code_only/claude_cases.py::TestIsValidEmailTypes::test_list_containing_at_sign_then_endswith_raises PASSED [ 35%]
+tests_ai_code_only/claude_cases.py::TestIsValidEmailTypes::test_bytes_raises_type_error PASSED [ 36%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthOrdinary::test_short_passwords_are_weak[abc] PASSED [ 37%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthOrdinary::test_short_passwords_are_weak[a1] PASSED [ 38%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthOrdinary::test_short_passwords_are_weak[12345] PASSED [ 39%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthOrdinary::test_short_passwords_are_weak[Pass1] PASSED [ 40%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthOrdinary::test_short_passwords_are_weak[short] PASSED [ 41%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthOrdinary::test_long_alpha_only_is_medium[password] PASSED [ 42%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthOrdinary::test_long_alpha_only_is_medium[PASSWORD] PASSED [ 43%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthOrdinary::test_long_alpha_only_is_medium[abcdefghijkl] PASSED [ 45%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthOrdinary::test_long_alpha_only_is_medium[LongPasswordHere] PASSED [ 46%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthOrdinary::test_long_digits_only_is_medium[12345678] PASSED [ 47%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthOrdinary::test_long_digits_only_is_medium[0000000000] PASSED [ 48%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthOrdinary::test_long_digits_only_is_medium[9876543210123] PASSED [ 49%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthOrdinary::test_long_alpha_and_digit_is_strong[password1] PASSED [ 50%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthOrdinary::test_long_alpha_and_digit_is_strong[Passw0rd] PASSED [ 51%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthOrdinary::test_long_alpha_and_digit_is_strong[abcd1234] PASSED [ 52%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthOrdinary::test_long_alpha_and_digit_is_strong[1234abcd] PASSED [ 53%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthOrdinary::test_long_alpha_and_digit_is_strong[a1234567] PASSED [ 54%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthOrdinary::test_long_alpha_and_digit_is_strong[1234567a] PASSED [ 56%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthBoundaries::test_length_zero_is_weak PASSED [ 57%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthBoundaries::test_length_seven_is_weak PASSED [ 58%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthBoundaries::test_length_eight_alpha_digit_is_strong PASSED [ 59%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthBoundaries::test_length_eight_alpha_only_is_medium PASSED [ 60%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthBoundaries::test_length_eight_digits_only_is_medium PASSED [ 61%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthBoundaries::test_length_nine_alpha_digit_is_strong PASSED [ 62%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthBoundaries::test_seven_chars_all_digits_is_weak PASSED [ 63%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthBoundaries::test_seven_chars_all_alpha_is_weak PASSED [ 64%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthBoundaries::test_weak_short_circuits_regardless_of_content PASSED [ 65%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthEdgeCases::test_eight_spaces_is_medium PASSED [ 67%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthEdgeCases::test_eight_symbols_is_medium PASSED [ 68%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthEdgeCases::test_symbols_and_digits_without_alpha_is_medium PASSED [ 69%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthEdgeCases::test_symbols_and_alpha_without_digit_is_medium PASSED [ 70%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthEdgeCases::test_symbols_alpha_and_digits_is_strong PASSED [ 71%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthEdgeCases::test_whitespace_counts_toward_length PASSED [ 72%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthEdgeCases::test_unicode_letters_count_as_alpha PASSED [ 73%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthEdgeCases::test_unicode_letters_only_is_medium PASSED [ 74%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthEdgeCases::test_non_ascii_digits_count_as_digits PASSED [ 75%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthEdgeCases::test_superscript_digits_count_as_digits PASSED [ 76%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthEdgeCases::test_non_ascii_digits_only_is_medium PASSED [ 78%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthEdgeCases::test_cjk_characters_count_as_alpha PASSED [ 79%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthEdgeCases::test_surrogate_pair_emoji_length_counts_code_points PASSED [ 80%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthEdgeCases::test_seven_emoji_is_weak PASSED [ 81%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthEdgeCases::test_very_long_password PASSED [ 82%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthEdgeCases::test_digit_at_end_only PASSED [ 83%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthEdgeCases::test_digit_at_start_only PASSED [ 84%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthEdgeCases::test_newline_and_tab_count_toward_length PASSED [ 85%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthReturnValues::test_return_is_one_of_expected_strings[] PASSED [ 86%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthReturnValues::test_return_is_one_of_expected_strings[a] PASSED [ 87%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthReturnValues::test_return_is_one_of_expected_strings[abcdefg] PASSED [ 89%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthReturnValues::test_return_is_one_of_expected_strings[abc1234] PASSED [ 90%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthReturnValues::test_return_is_one_of_expected_strings[!@#$%^&] PASSED [ 91%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthReturnValues::test_return_type_is_str PASSED [ 92%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthReturnValues::test_is_deterministic PASSED [ 93%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthReturnValues::test_does_not_strip_input PASSED [ 94%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthTypes::test_none_raises_type_error PASSED [ 95%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthTypes::test_integer_raises_type_error PASSED [ 96%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthTypes::test_short_list_is_weak PASSED [ 97%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthTypes::test_long_list_of_digit_strings_is_strong_or_medium_by_content PASSED [ 98%]
+tests_ai_code_only/claude_cases.py::TestPasswordStrengthTypes::test_long_list_of_alpha_strings_is_medium PASSED [100%]
+
+=================================== FAILURES ===================================
+_______________ TestIsValidEmailOrdinary.test_valid_emails[a@b] ________________
+
+self = <tests_ai_code_only.claude_cases.TestIsValidEmailOrdinary object at 0x7f30439a3490>
+email = 'a@b'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "user@example.com",
+            "first.last@example.org",
+            "user+tag@example.co.uk",
+            "a@b",
+            "USER@EXAMPLE.COM",
+        ],
+    )
+    def test_valid_emails(self, email):
+>       assert is_valid_email(email) is True
+E       AssertionError: assert False is True
+E        +  where False = is_valid_email('a@b')
+
+tests_ai_code_only/claude_cases.py:22: AssertionError
+_____________ TestIsValidEmailEdgeCases.test_only_at_sign_is_valid _____________
+
+self = <tests_ai_code_only.claude_cases.TestIsValidEmailEdgeCases object at 0x7f30438cefd0>
+
+    def test_only_at_sign_is_valid(self):
+        # Implementation only checks for presence of "@" and the suffix rule.
+>       assert is_valid_email("@") is True
+E       AssertionError: assert False is True
+E        +  where False = is_valid_email('@')
+
+tests_ai_code_only/claude_cases.py:53: AssertionError
+______ TestIsValidEmailEdgeCases.test_at_sign_with_no_local_part_is_valid ______
+
+self = <tests_ai_code_only.claude_cases.TestIsValidEmailEdgeCases object at 0x7f30439a3820>
+
+    def test_at_sign_with_no_local_part_is_valid(self):
+>       assert is_valid_email("@example.com") is True
+E       AssertionError: assert False is True
+E        +  where False = is_valid_email('@example.com')
+
+tests_ai_code_only/claude_cases.py:56: AssertionError
+________ TestIsValidEmailEdgeCases.test_at_sign_with_no_domain_is_valid ________
+
+self = <tests_ai_code_only.claude_cases.TestIsValidEmailEdgeCases object at 0x7f30439a3950>
+
+    def test_at_sign_with_no_domain_is_valid(self):
+>       assert is_valid_email("user@") is True
+E       AssertionError: assert False is True
+E        +  where False = is_valid_email('user@')
+
+tests_ai_code_only/claude_cases.py:59: AssertionError
+__________ TestIsValidEmailEdgeCases.test_multiple_at_signs_are_valid __________
+
+self = <tests_ai_code_only.claude_cases.TestIsValidEmailEdgeCases object at 0x7f30439130b0>
+
+    def test_multiple_at_signs_are_valid(self):
+>       assert is_valid_email("a@b@c.com") is True
+E       AssertionError: assert False is True
+E        +  where False = is_valid_email('a@b@c.com')
+
+tests_ai_code_only/claude_cases.py:62: AssertionError
+______________ TestIsValidEmailTypes.test_none_raises_type_error _______________
+
+self = <tests_ai_code_only.claude_cases.TestIsValidEmailTypes object at 0x7f30439a3a80>
+
+    def test_none_raises_type_error(self):
+        with pytest.raises(TypeError):
+>           is_valid_email(None)
+
+tests_ai_code_only/claude_cases.py:110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+email = None
+
+    def is_valid_email(email):
+>       if email.count("@") != 1:
+           ^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'count'
+
+validators.py:23: AttributeError
+_____________ TestIsValidEmailTypes.test_integer_raises_type_error _____________
+
+self = <tests_ai_code_only.claude_cases.TestIsValidEmailTypes object at 0x7f30439a3bb0>
+
+    def test_integer_raises_type_error(self):
+        with pytest.raises(TypeError):
+>           is_valid_email(12345)
+
+tests_ai_code_only/claude_cases.py:114: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+email = 12345
+
+    def is_valid_email(email):
+>       if email.count("@") != 1:
+           ^^^^^^^^^^^
+E       AttributeError: 'int' object has no attribute 'count'
+
+validators.py:23: AttributeError
+=========================== short test summary info ============================
+FAILED tests_ai_code_only/claude_cases.py::TestIsValidEmailOrdinary::test_valid_emails[a@b]
+FAILED tests_ai_code_only/claude_cases.py::TestIsValidEmailEdgeCases::test_only_at_sign_is_valid
+FAILED tests_ai_code_only/claude_cases.py::TestIsValidEmailEdgeCases::test_at_sign_with_no_local_part_is_valid
+FAILED tests_ai_code_only/claude_cases.py::TestIsValidEmailEdgeCases::test_at_sign_with_no_domain_is_valid
+FAILED tests_ai_code_only/claude_cases.py::TestIsValidEmailEdgeCases::test_multiple_at_signs_are_valid
+FAILED tests_ai_code_only/claude_cases.py::TestIsValidEmailTypes::test_none_raises_type_error
+FAILED tests_ai_code_only/claude_cases.py::TestIsValidEmailTypes::test_integer_raises_type_error
+========================= 7 failed, 84 passed in 0.10s =========================
