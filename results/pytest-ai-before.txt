@@ -1,0 +1,168 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /home/guestono/Documents/University/csa313/lab14/lab14-ai-qa/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/guestono/Documents/University/csa313/lab14/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 22 items
+
+tests_ai/test_validators.py::test_email[short-valid] PASSED              [  4%]
+tests_ai/test_validators.py::test_email[multiple-dots] PASSED            [  9%]
+tests_ai/test_validators.py::test_email[no-at] PASSED                    [ 13%]
+tests_ai/test_validators.py::test_email[multiple-at] FAILED              [ 18%]
+tests_ai/test_validators.py::test_email[no-domain-dot] FAILED            [ 22%]
+tests_ai/test_validators.py::test_email[dot-only-in-local] FAILED        [ 27%]
+tests_ai/test_validators.py::test_email[empty-domain] FAILED             [ 31%]
+tests_ai/test_validators.py::test_email[empty-local] FAILED              [ 36%]
+tests_ai/test_validators.py::test_email[blocked-domain] PASSED           [ 40%]
+tests_ai/test_validators.py::test_email[subdomain] PASSED                [ 45%]
+tests_ai/test_validators.py::test_email[similar-domain] PASSED           [ 50%]
+tests_ai/test_validators.py::test_email[leading-domain-dot] PASSED       [ 54%]
+tests_ai/test_validators.py::test_email[uppercase-domain] PASSED         [ 59%]
+tests_ai/test_validators.py::test_password_strength[-weak] PASSED        [ 63%]
+tests_ai/test_validators.py::test_password_strength[abcdef1-weak] PASSED [ 68%]
+tests_ai/test_validators.py::test_password_strength[12345678-medium] PASSED [ 72%]
+tests_ai/test_validators.py::test_password_strength[abcdefgh-medium] PASSED [ 77%]
+tests_ai/test_validators.py::test_password_strength[!@#$%^&*-medium] PASSED [ 81%]
+tests_ai/test_validators.py::test_password_strength[abcde!12-strong] PASSED [ 86%]
+tests_ai/test_validators.py::test_password_strength[1abcdefg-strong] PASSED [ 90%]
+tests_ai/test_validators.py::test_password_strength[abcdefgh1-strong] PASSED [ 95%]
+tests_ai/test_validators.py::test_password_strength[abcdefghi!-medium] PASSED [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_email[multiple-at] ____________________________
+
+email = 'a@b@c.co', expected = False
+
+    @pytest.mark.parametrize("email, expected", [
+        pytest.param("a@b.co", True, id="short-valid"),
+        pytest.param("a.b@dept.example.org", True, id="multiple-dots"),
+        pytest.param("a.b", False, id="no-at"),
+        pytest.param("a@b@c.co", False, id="multiple-at"),
+        pytest.param("a@localhost", False, id="no-domain-dot"),
+        pytest.param("a.b@localhost", False, id="dot-only-in-local"),
+        pytest.param("a@", False, id="empty-domain"),
+        pytest.param("@b.co", False, id="empty-local"),
+        pytest.param("a@test.com", False, id="blocked-domain"),
+        pytest.param("a@sub.test.com", True, id="subdomain"),
+        pytest.param("a@mytest.com", True, id="similar-domain"),
+        # Literal interpretations of the two underspecified cases in README.
+        pytest.param("a@.com", True, id="leading-domain-dot"),
+        pytest.param("A@TEST.COM", True, id="uppercase-domain"),
+    ])
+    def test_email(email, expected):
+>       assert is_valid_email(email) is expected
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@b@c.co')
+
+tests_ai/test_validators.py:25: AssertionError
+__________________________ test_email[no-domain-dot] ___________________________
+
+email = 'a@localhost', expected = False
+
+    @pytest.mark.parametrize("email, expected", [
+        pytest.param("a@b.co", True, id="short-valid"),
+        pytest.param("a.b@dept.example.org", True, id="multiple-dots"),
+        pytest.param("a.b", False, id="no-at"),
+        pytest.param("a@b@c.co", False, id="multiple-at"),
+        pytest.param("a@localhost", False, id="no-domain-dot"),
+        pytest.param("a.b@localhost", False, id="dot-only-in-local"),
+        pytest.param("a@", False, id="empty-domain"),
+        pytest.param("@b.co", False, id="empty-local"),
+        pytest.param("a@test.com", False, id="blocked-domain"),
+        pytest.param("a@sub.test.com", True, id="subdomain"),
+        pytest.param("a@mytest.com", True, id="similar-domain"),
+        # Literal interpretations of the two underspecified cases in README.
+        pytest.param("a@.com", True, id="leading-domain-dot"),
+        pytest.param("A@TEST.COM", True, id="uppercase-domain"),
+    ])
+    def test_email(email, expected):
+>       assert is_valid_email(email) is expected
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@localhost')
+
+tests_ai/test_validators.py:25: AssertionError
+________________________ test_email[dot-only-in-local] _________________________
+
+email = 'a.b@localhost', expected = False
+
+    @pytest.mark.parametrize("email, expected", [
+        pytest.param("a@b.co", True, id="short-valid"),
+        pytest.param("a.b@dept.example.org", True, id="multiple-dots"),
+        pytest.param("a.b", False, id="no-at"),
+        pytest.param("a@b@c.co", False, id="multiple-at"),
+        pytest.param("a@localhost", False, id="no-domain-dot"),
+        pytest.param("a.b@localhost", False, id="dot-only-in-local"),
+        pytest.param("a@", False, id="empty-domain"),
+        pytest.param("@b.co", False, id="empty-local"),
+        pytest.param("a@test.com", False, id="blocked-domain"),
+        pytest.param("a@sub.test.com", True, id="subdomain"),
+        pytest.param("a@mytest.com", True, id="similar-domain"),
+        # Literal interpretations of the two underspecified cases in README.
+        pytest.param("a@.com", True, id="leading-domain-dot"),
+        pytest.param("A@TEST.COM", True, id="uppercase-domain"),
+    ])
+    def test_email(email, expected):
+>       assert is_valid_email(email) is expected
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a.b@localhost')
+
+tests_ai/test_validators.py:25: AssertionError
+___________________________ test_email[empty-domain] ___________________________
+
+email = 'a@', expected = False
+
+    @pytest.mark.parametrize("email, expected", [
+        pytest.param("a@b.co", True, id="short-valid"),
+        pytest.param("a.b@dept.example.org", True, id="multiple-dots"),
+        pytest.param("a.b", False, id="no-at"),
+        pytest.param("a@b@c.co", False, id="multiple-at"),
+        pytest.param("a@localhost", False, id="no-domain-dot"),
+        pytest.param("a.b@localhost", False, id="dot-only-in-local"),
+        pytest.param("a@", False, id="empty-domain"),
+        pytest.param("@b.co", False, id="empty-local"),
+        pytest.param("a@test.com", False, id="blocked-domain"),
+        pytest.param("a@sub.test.com", True, id="subdomain"),
+        pytest.param("a@mytest.com", True, id="similar-domain"),
+        # Literal interpretations of the two underspecified cases in README.
+        pytest.param("a@.com", True, id="leading-domain-dot"),
+        pytest.param("A@TEST.COM", True, id="uppercase-domain"),
+    ])
+    def test_email(email, expected):
+>       assert is_valid_email(email) is expected
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@')
+
+tests_ai/test_validators.py:25: AssertionError
+___________________________ test_email[empty-local] ____________________________
+
+email = '@b.co', expected = False
+
+    @pytest.mark.parametrize("email, expected", [
+        pytest.param("a@b.co", True, id="short-valid"),
+        pytest.param("a.b@dept.example.org", True, id="multiple-dots"),
+        pytest.param("a.b", False, id="no-at"),
+        pytest.param("a@b@c.co", False, id="multiple-at"),
+        pytest.param("a@localhost", False, id="no-domain-dot"),
+        pytest.param("a.b@localhost", False, id="dot-only-in-local"),
+        pytest.param("a@", False, id="empty-domain"),
+        pytest.param("@b.co", False, id="empty-local"),
+        pytest.param("a@test.com", False, id="blocked-domain"),
+        pytest.param("a@sub.test.com", True, id="subdomain"),
+        pytest.param("a@mytest.com", True, id="similar-domain"),
+        # Literal interpretations of the two underspecified cases in README.
+        pytest.param("a@.com", True, id="leading-domain-dot"),
+        pytest.param("A@TEST.COM", True, id="uppercase-domain"),
+    ])
+    def test_email(email, expected):
+>       assert is_valid_email(email) is expected
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('@b.co')
+
+tests_ai/test_validators.py:25: AssertionError
+=========================== short test summary info ============================
+FAILED tests_ai/test_validators.py::test_email[multiple-at] - AssertionError:...
+FAILED tests_ai/test_validators.py::test_email[no-domain-dot] - AssertionErro...
+FAILED tests_ai/test_validators.py::test_email[dot-only-in-local] - Assertion...
+FAILED tests_ai/test_validators.py::test_email[empty-domain] - AssertionError...
+FAILED tests_ai/test_validators.py::test_email[empty-local] - AssertionError:...
+========================= 5 failed, 17 passed in 0.05s =========================
