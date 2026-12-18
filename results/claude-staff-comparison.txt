@@ -1,0 +1,15 @@
+Local check_staff.py with units.csv | sample rows 2-11 vs full dataset
+Uniqueness 0 10
+Completeness 0 18
+Validity 0 14
+Consistency 0 19
+Accuracy 0 5
+Timeliness 0 8
+C2: {'room': 7, 'ext_phone': 3}
+Local S4 rows classified using Claude's proposed trim and case folding:
+76 'MSc' V4
+122 'Бакалавр.' V4
+130 'Master' V4
+182 'Доктор (Ph.D)' V4
+225 'магистр' K2
+229 'Магистр ' K2

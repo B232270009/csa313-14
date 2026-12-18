@@ -1,0 +1,28 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /home/guestono/Documents/University/csa313/lab14/lab14-ai-qa/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/guestono/Documents/University/csa313/lab14/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 19 items
+
+test_check_data.py::test_original_users PASSED                           [  5%]
+test_check_data.py::test_all_planted_issues PASSED                       [ 10%]
+test_check_data.py::test_valid_age[1] PASSED                             [ 15%]
+test_check_data.py::test_valid_age[119] PASSED                           [ 21%]
+test_check_data.py::test_invalid_age[-1] PASSED                          [ 26%]
+test_check_data.py::test_invalid_age[0] PASSED                           [ 31%]
+test_check_data.py::test_invalid_age[120] PASSED                         [ 36%]
+test_check_data.py::test_invalid_age[121] PASSED                         [ 42%]
+test_check_data.py::test_invalid_age[abc] PASSED                         [ 47%]
+test_check_data.py::test_invalid_age[1.5] PASSED                         [ 52%]
+test_check_data.py::test_invalid_age[ ] PASSED                           [ 57%]
+test_check_data.py::test_invalid_email[a@@b.org] PASSED                  [ 63%]
+test_check_data.py::test_invalid_email[a@b] PASSED                       [ 68%]
+test_check_data.py::test_invalid_email[a..b@x.org] PASSED                [ 73%]
+test_check_data.py::test_invalid_email[a@-b.org] PASSED                  [ 78%]
+test_check_data.py::test_invalid_email[a;b@x.org] PASSED                 [ 84%]
+test_check_data.py::test_repeated_addresses_and_empty_cells PASSED       [ 89%]
+test_check_data.py::test_multiline_and_missing_field PASSED              [ 94%]
+test_check_data.py::test_extra_user PASSED                               [100%]
+
+============================== 19 passed in 0.06s ==============================

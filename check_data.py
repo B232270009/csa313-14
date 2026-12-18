@@ -1,4 +1,4 @@
-"""Check the five quality rules for Lab 14 synthetic users."""
+"""Ажил 4. Хэрэглэгчийн CSV файлын таван шалгуурыг шалгана."""
 
 import argparse
 import csv
@@ -7,44 +7,59 @@ from collections import defaultdict
 from pathlib import Path
 
 FIELDS = ["name", "email", "age", "country", "role"]
-EMAIL = re.compile(r"[^@\s.,]+(?:\.[^@\s.,]+)*@(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]+")
+EXPECTED_ROWS = 20
+EMAIL = re.compile(
+    r"[\w%+-]+(?:\.[\w%+-]+)*@"
+    r"(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\.)+[a-zA-Z]+"
+)
+
+
+def check_row(row):
+    for field in FIELDS:
+        if not row.get(field, "").strip():
+            yield f"{field} хоосон"
+
+    email = row.get("email", "")
+    if email.strip() and not EMAIL.fullmatch(email):
+        yield f"email={email} — формат буруу"
+
+    age = row.get("age", "").strip()
+    if age:
+        if not re.fullmatch(r"-?[0-9]+", age):
+            yield f"age={age} — тоон бичлэг буруу"
+        elif not 0 < int(age) < 120:
+            yield f"age={age} — мужаас гадуур"
 
 
 def check_data(path):
     issues = []
-    emails = defaultdict(list)
+    email_lines = defaultdict(list)
     count = 0
-    with path.open(encoding="utf-8-sig", newline="") as source:
-        reader = csv.reader(source)
-        if next(reader, []) != FIELDS:
-            return ["Мөр 1: баганын нэр эсвэл дараалал буруу"]
+    with Path(path).open(encoding="utf-8-sig", newline="") as source:
+        reader = csv.reader(source, strict=True)
+        try:
+            if next(reader, []) != FIELDS:
+                return ["Мөр 1: баганын нэр эсвэл дараалал буруу"]
 
-        for count, values in enumerate(reader, start=1):
-            line = count + 1
-            if len(values) > len(FIELDS):
-                issues.append(f"Мөр {line}: илүү багана байна")
-            row = dict.fromkeys(FIELDS, "")
-            row.update(zip(FIELDS, values))
-            for field, value in row.items():
-                if not value.strip():
-                    issues.append(f"Мөр {line}: {field} хоосон")
+            # Ишлэлтэй утга хэд хэдэн мөр дамнавал эхэлсэн мөрийг заана.
+            line = reader.line_num + 1
+            for values in reader:
+                count += 1
+                if len(values) > len(FIELDS):
+                    issues.append(f"Мөр {line}: илүү багана байна")
+                row = dict(zip(FIELDS, values))
+                issues.extend(f"Мөр {line}: {msg}" for msg in check_row(row))
+                key = row.get("email", "").strip().casefold()
+                if key:
+                    email_lines[key].append(line)
+                line = reader.line_num + 1
+        except csv.Error as error:
+            issues.append(f"Мөр {reader.line_num}: CSV бүтэц буруу — {error}")
+            return issues
 
-            email = row["email"]
-            if email.strip():
-                emails[email.strip().casefold()].append(line)
-                if not EMAIL.fullmatch(email):
-                    issues.append(f"Мөр {line}: email={email} — формат буруу")
-
-            age = row["age"].strip()
-            if age:
-                if not age.isdecimal():
-                    issues.append(f"Мөр {line}: age={age} — тоон бичлэг буруу")
-                elif not 0 < int(age) < 120:
-                    issues.append(f"Мөр {line}: age={age} — мужаас гадуур")
-
-    if count != 20:
-        issues.insert(0, f"Мөрийн тоо: {count} (хүлээгдсэн 20)")
-    for email, lines in emails.items():
+    if count != EXPECTED_ROWS:
+        issues.insert(0, f"Мөрийн тоо: {count} (хүлээгдсэн {EXPECTED_ROWS})")
+    for email, lines in email_lines.items():
         if len(lines) > 1:
             numbers = ", ".join(map(str, lines))
             issues.append(f"Мөр {numbers}: {email} давхардсан")
@@ -55,7 +70,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("file", type=Path)
     args = parser.parse_args()
-    problems = check_data(args.file)
+    try:
+        problems = check_data(args.file)
+    except (OSError, UnicodeError) as error:
+        parser.error(str(error))
     print(f"Файл: {args.file}")
     for problem in problems:
         print(problem)
